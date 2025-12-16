@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>ポモドーロタイマー</h1>
+
+        <div class="timer-container">
+            <div class="timer-circle">
+                <svg width="200" height="200">
+                    <circle cx="100" cy="100" r="90" stroke="#e0e0e0" stroke-width="10" fill="none"/>
+                    <circle cx="100" cy="100" r="90" stroke="#ff6b6b" stroke-width="10" fill="none"
+                            stroke-dasharray="565.48" stroke-dashoffset="0" id="progress-circle"/>
+                </svg>
+                <div class="timer-text" id="timer-display">25:00</div>
+                <div class="phase-text" id="phase-display">作業時間</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="start-btn" class="btn btn-primary">スタート</button>
+            <button id="pause-btn" class="btn btn-secondary" disabled>一時停止</button>
+            <button id="resume-btn" class="btn btn-secondary" style="display: none;">再開</button>
+            <button id="stop-btn" class="btn btn-danger">停止</button>
+        </div>
+
+        <div class="stats">
+            <p>完了サイクル: <span id="cycles">0</span></p>
+        </div>
+
+        <div id="notification" class="notification" style="display: none;">
+            タイマー終了！
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
